@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.h5
+*.weights.h5
+data/nasa_raw/
+data/processed/
+nasa_battery.zip
+models/checkpoints/
+models/final/
+models/final2/
+models/real_final/
+models/test_weak/
+results/ablation/
