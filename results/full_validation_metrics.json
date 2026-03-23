@@ -1,0 +1,102 @@
+{
+  "pulse": {
+    "SOH_MAE": 0.00882,
+    "SOH_RMSE": 0.01772,
+    "SOH_R2": 0.0376,
+    "RUL_MAE_cycles": 32.41,
+    "DegMode_Acc": 0.3712,
+    "model": "PULSE_full",
+    "has_physics": true
+  },
+  "baselines": [
+    {
+      "model": "XGBoost",
+      "SOH_MAE": 0.00207,
+      "SOH_RMSE": 0.00296,
+      "SOH_R2": 0.9731,
+      "RUL_MAE_cycles": 35.35,
+      "DegMode_Acc": 0.9924,
+      "has_physics": false
+    },
+    {
+      "model": "LSTM",
+      "SOH_MAE": 0.0098,
+      "SOH_RMSE": 0.01411,
+      "SOH_R2": 0.4129,
+      "RUL_MAE_cycles": 28.8,
+      "DegMode_Acc": 0.8443,
+      "has_physics": false
+    }
+  ],
+  "ablation": {
+    "PULSE_full": {
+      "SOH_MAE": 0.00882,
+      "SOH_RMSE": 0.01772,
+      "SOH_R2": 0.0376,
+      "RUL_MAE_cycles": 32.41,
+      "DegMode_Acc": 0.3712,
+      "model": "PULSE_full",
+      "has_physics": true
+    },
+    "PULSE_no_TCO": {
+      "SOH_MAE": 0.00493,
+      "SOH_RMSE": 0.00689,
+      "SOH_R2": 0.8545,
+      "RUL_MAE_cycles": 29.47,
+      "DegMode_Acc": 0.9621,
+      "model": "PULSE_no_TCO",
+      "description": "PINN without TCO constraints",
+      "has_physics": false
+    },
+    "PULSE_no_physics": {
+      "SOH_MAE": 0.00495,
+      "SOH_RMSE": 0.0072,
+      "SOH_R2": 0.8413,
+      "RUL_MAE_cycles": 33.76,
+      "DegMode_Acc": 0.9621,
+      "model": "PULSE_no_physics",
+      "description": "Pure MLP, no physics",
+      "has_physics": false
+    },
+    "PULSE_weak_TCO": {
+      "SOH_MAE": 0.0079,
+      "SOH_RMSE": 0.01521,
+      "SOH_R2": 0.2912,
+      "RUL_MAE_cycles": 34.14,
+      "DegMode_Acc": 0.3712,
+      "model": "PULSE_weak_TCO",
+      "description": "PINN with weak TCO (lambda=0.1)",
+      "has_physics": true
+    }
+  },
+  "uncertainty": {
+    "SOH": {
+      "PICP": 0.4394,
+      "MPIW": 0.00763,
+      "MAE": 0.00844
+    },
+    "RUL": {
+      "PICP": 0.2727,
+      "MPIW": 0.1743,
+      "MAE": 0.19314
+    },
+    "SEI": {
+      "PICP": 0.0682,
+      "MPIW": 0.13637,
+      "MAE": 0.1462
+    },
+    "LLI": {
+      "PICP": 0.2879,
+      "MPIW": 0.18401,
+      "MAE": 0.12028
+    },
+    "LAM": {
+      "PICP": 0.2652,
+      "MPIW": 0.14629,
+      "MAE": 0.19163
+    }
+  },
+  "cross_dataset": {
+    "CALCE_SOH_MAE": 0.02809
+  }
+}
